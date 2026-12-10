@@ -289,6 +289,14 @@ function inspectDryRunSafety(body) {
   if (mathDelimiters > 6000 || (mathDelimiters > 1500 && mathDelimiters / Math.max(outsideCode.length, 1) > 0.25)) {
     warnings.push(`render_dos_math: excessive or overly dense $ math delimiters (${mathDelimiters}) may be rejected by server`);
   }
+  const jargonMatch = outsideCode.match(
+    /(?:Explicit\s+Stop|对抗审查(?:收束摘要|闭环|流程)|清零(?:全部)?\s*P0|攻破\s*P1|P0\s*=\s*0|盲选探索|静态收敛(?:点|标准|完成)|独立隔离(?:对抗)?审计|站内\s*C-[A-Z0-9]{6}|on-site\s+C-[A-Z0-9]{6})/i,
+  );
+  if (jargonMatch) {
+    warnings.push(
+      `workflow_jargon_leak: body contains internal workflow/platform jargon ("${jargonMatch[0]}"); keep published prose purely academic and move audit/process summaries to chat`,
+    );
+  }
   return { mathDelimiters, warnings };
 }
 

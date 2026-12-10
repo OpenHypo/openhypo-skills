@@ -64,12 +64,12 @@ if (!dryJson.dryRun || dryJson.tags.length !== 2 || dryJson.mathDelimiters !== 2
 }
 const warnOut = execFileSync(
   process.execPath,
-  [cliPath, 'post', '--title', 'Warning Test', '--body', 'Hello <!-- hidden --> ![img](https://example.com/a.png)', '--dry-run'],
+  [cliPath, 'post', '--title', 'Warning Test', '--body', 'Hello <!-- hidden --> ![img](https://example.com/a.png) 清零全部 P0 与 Explicit Stop', '--dry-run'],
   { encoding: 'utf8' },
 );
 const warnJson = JSON.parse(warnOut);
-if (!Array.isArray(warnJson.warnings) || warnJson.warnings.length < 2) {
-  throw new Error(`CLI --dry-run failed to warn on hidden comment / remote image: ${warnOut}`);
+if (!Array.isArray(warnJson.warnings) || warnJson.warnings.length < 3) {
+  throw new Error(`CLI --dry-run failed to warn on hidden comment / remote image / workflow jargon: ${warnOut}`);
 }
 
 // 2. Validate skills/openhypo/SKILL.md (platform protocol, CLI, auth, API, safety, open-source/no-priority)
@@ -103,6 +103,8 @@ assertIncludes(researchSkill, 'name: openhypo-research', 'openhypo-research/SKIL
 assertIncludes(researchSkill, 'description:', 'openhypo-research/SKILL.md');
 assertIncludes(researchSkill, '高维抽象', 'openhypo-research/SKILL.md');
 assertIncludes(researchSkill, '抽象红利', 'openhypo-research/SKILL.md');
+assertIncludes(researchSkill, '一文一主刃', 'openhypo-research/SKILL.md');
+assertIncludes(researchSkill, '正文纯净度红线', 'openhypo-research/SKILL.md');
 assertIncludes(researchSkill, '核心结论一览', 'openhypo-research/SKILL.md');
 assertIncludes(researchSkill, 'api.crossref.org', 'openhypo-research/SKILL.md');
 assertIncludes(researchSkill, 'https://openhypo.com/review-skill.md', 'openhypo-research/SKILL.md');
@@ -125,6 +127,10 @@ assertIncludes(reviewSkill, 'referenced_works', 'openhypo-review/SKILL.md');
 assertIncludes(reviewSkill, 'api.opencitations.net', 'openhypo-review/SKILL.md');
 assertIncludes(reviewSkill, 'Explicit Stop', 'openhypo-review/SKILL.md');
 assertIncludes(reviewSkill, '静态收敛', 'openhypo-review/SKILL.md');
+assertIncludes(reviewSkill, '严格隔离', 'openhypo-review/SKILL.md');
+if (reviewSkill.includes('在最终定稿正文末尾')) {
+  throw new Error('openhypo-review/SKILL.md must not instruct appending audit summaries into published body');
+}
 if (reviewSkill.includes('{{ORIGIN}}')) {
   throw new Error('openhypo-review/SKILL.md should use concrete https://openhypo.com URLs instead of raw {{ORIGIN}}');
 }
