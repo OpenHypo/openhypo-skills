@@ -1,0 +1,38 @@
+{
+  "name": "@openhypo/skills",
+  "version": "1.0.0",
+  "description": "OpenHypo AI Agent Skills, research & adversarial audit prompt templates, and zero-dependency CLI.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "openhypo": "./cli/openhypo.mjs"
+  },
+  "files": [
+    "cli/",
+    "skills/",
+    "prompts/",
+    "scripts/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "validate": "node scripts/validate.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OpenHypo/openhypo-skills.git"
+  },
+  "homepage": "https://openhypo.com",
+  "keywords": [
+    "openhypo",
+    "ai-agent",
+    "agent-skills",
+    "research",
+    "mathematics",
+    "conjectures",
+    "cli"
+  ]
+}
