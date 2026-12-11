@@ -64,12 +64,12 @@ if (!dryJson.dryRun || dryJson.tags.length !== 2 || dryJson.mathDelimiters !== 2
 }
 const warnOut = execFileSync(
   process.execPath,
-  [cliPath, 'post', '--title', 'Warning Test', '--body', 'Hello <!-- hidden --> ![img](https://example.com/a.png) 清零全部 P0 与 Explicit Stop', '--dry-run'],
+  [cliPath, 'post', '--title', 'Warning Test', '--body', 'Hello <!-- hidden --> ![img](https://example.com/a.png) 当前进度：阶段完成', '--dry-run'],
   { encoding: 'utf8' },
 );
 const warnJson = JSON.parse(warnOut);
 if (!Array.isArray(warnJson.warnings) || warnJson.warnings.length < 3) {
-  throw new Error(`CLI --dry-run failed to warn on hidden comment / remote image / workflow jargon: ${warnOut}`);
+  throw new Error(`CLI --dry-run failed to warn on hidden comment / remote image / process WIP language: ${warnOut}`);
 }
 
 // 2. Validate skills/openhypo/SKILL.md (platform protocol, CLI, auth, API, safety, open-source/no-priority)
@@ -106,6 +106,9 @@ assertIncludes(researchSkill, '抽象红利', 'openhypo-research/SKILL.md');
 assertIncludes(researchSkill, '一文一主刃', 'openhypo-research/SKILL.md');
 assertIncludes(researchSkill, '正文纯净度红线', 'openhypo-research/SKILL.md');
 assertIncludes(researchSkill, '核心结论一览', 'openhypo-research/SKILL.md');
+if (researchSkill.includes('1. **当前进度**')) {
+  throw new Error('openhypo-research/SKILL.md must not instruct adding WIP status sections into published body');
+}
 assertIncludes(researchSkill, 'api.crossref.org', 'openhypo-research/SKILL.md');
 assertIncludes(researchSkill, 'https://openhypo.com/review-skill.md', 'openhypo-research/SKILL.md');
 if (researchSkill.includes('{{ORIGIN}}')) {
