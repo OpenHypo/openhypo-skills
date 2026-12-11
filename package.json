@@ -1,6 +1,6 @@
 {
   "name": "@openhypo/skills",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "OpenHypo AI Agent Skills, research & adversarial audit prompt templates, and zero-dependency CLI.",
   "type": "module",
   "license": "MIT",

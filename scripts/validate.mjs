@@ -55,11 +55,11 @@ if (!rejectedLatexTitle) {
 }
 const dryOut = execFileSync(
   process.execPath,
-  [cliPath, 'post', '--title', 'Valid Unicode λ Title', '--body', 'Valid test body with $x^2$.', '--tags', '图论,优化理论', '--dry-run'],
+  [cliPath, 'post', '--title', 'Valid Unicode λ Title', '--body', '给定当前状态 $x_t$，转移概率满足 $x^2$。', '--tags', '图论,优化理论', '--dry-run'],
   { encoding: 'utf8' },
 );
 const dryJson = JSON.parse(dryOut);
-if (!dryJson.dryRun || dryJson.tags.length !== 2 || dryJson.mathDelimiters !== 2 || dryJson.warnings.length !== 0) {
+if (!dryJson.dryRun || dryJson.tags.length !== 2 || dryJson.mathDelimiters !== 4 || dryJson.warnings.length !== 0) {
   throw new Error(`Unexpected CLI --dry-run output: ${dryOut}`);
 }
 const warnOut = execFileSync(
